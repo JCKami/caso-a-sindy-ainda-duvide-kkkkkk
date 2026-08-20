@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BORBA TECH // Developer Verification</title>
+<style>
+:root{--g:#39ff88;--c:#39d9ff;--r:#ff526d;--bg:#020604}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 50% 0,#0a2415,#020604 55%,#010302);color:#c9fbd9;font:14px Consolas,monospace;min-height:100vh;overflow:hidden}
+body:before{content:"";position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent 0 3px,#39ff8807 4px);pointer-events:none;z-index:20}
+.wrap{min-height:100vh;display:grid;place-items:center;padding:18px}
+.app{width:min(980px,97vw);height:min(720px,94vh);background:#030b06ed;border:1px solid #1b7040;border-radius:15px;box-shadow:0 0 80px #00ff4220;overflow:hidden}
+header{height:52px;border-bottom:1px solid #15482a;display:flex;align-items:center;justify-content:space-between;padding:0 18px}
+.brand{color:var(--g);font-weight:bold;letter-spacing:2px}.online{color:#75ffa9}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--g);box-shadow:0 0 12px var(--g);margin-right:7px}
+main{height:calc(100% - 52px);overflow:auto;padding:28px}
+.screen{min-height:100%;display:flex;flex-direction:column;justify-content:center}.center{text-align:center;align-items:center}
+.logo{color:var(--c);letter-spacing:5px;font-size:12px;margin-bottom:18px}
+h1{font-size:clamp(30px,6vw,60px);color:#fff;margin:0 0 16px}h1 span,h2 span{color:var(--g)}
+p{color:#88a993;line-height:1.7;max-width:700px}
+input{width:min(400px,90vw);padding:15px;background:#020704;border:1px solid #24663b;color:var(--g);border-radius:8px;font:inherit;outline:none;text-align:center}
+button{margin-top:20px;padding:13px 22px;border-radius:8px;border:1px solid var(--g);background:#082514;color:var(--g);font:inherit;font-weight:bold;cursor:pointer;transition:.2s}
+button:hover{transform:translateY(-2px);background:#0d3b20;box-shadow:0 0 25px #39ff8833}
+.hidden{display:none!important}
+.terminal{background:#010402;border:1px solid #174d2d;border-radius:10px;padding:18px;height:330px;overflow:auto;box-shadow:inset 0 0 30px #000}
+.line{margin:0 0 9px;color:#73b88a}.g{color:var(--g)}.c{color:var(--c)}.red{color:var(--r)}.muted{color:#526a5b}
+.progress{height:7px;background:#102016;border-radius:20px;margin:15px 0;overflow:hidden}.progress i{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--g),var(--c));box-shadow:0 0 15px var(--g);transition:width .45s}
+.modules{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:16px 0}.mod{border:1px solid #174d2d;padding:12px 5px;text-align:center;border-radius:7px;background:#06100a;color:#607c68}.mod.active{color:var(--g);box-shadow:0 0 15px #39ff8820}.mod.done{color:#fff;border-color:#2c9e59}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.box{border:1px solid #174d2d;padding:15px;border-radius:8px;background:#051009}.label{font-size:11px;color:#587262}.val{font-size:20px;color:#fff;margin-top:6px}
+.big{text-align:center;font-size:68px;color:var(--g);text-shadow:0 0 30px #39ff8866}.centerbox{text-align:center}
+@media(max-width:650px){main{padding:17px}.modules{grid-template-columns:repeat(2,1fr)}.app{height:96vh}.terminal{height:290px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="app">
+<header><div class="brand">BORBA TECH // LAB</div><div class="online"><span class="dot"></span>ONLINE</div></header>
+<main>
+
+<section id="s0" class="screen center">
+<div class="logo">DEVELOPER VERIFICATION PROTOCOL v5.0</div>
+<h1>Você ainda duvida que eu sou<br><span>de T.I.?</span> 👀</h1>
+<p>Então vamos fazer isso de um jeito extremamente profissional. Digite seu nome para iniciar o protocolo de verificação.</p>
+<input id="name" maxlength="24" placeholder="Digite seu nome...">
+<button onclick="begin()">[ INICIAR PROTOCOLO ]</button>
+<p class="muted">Simulação visual. Nenhum dispositivo, conta ou dado externo será acessado.</p>
+</section>
+
+<section id="s1" class="screen hidden">
+<div class="logo">AUTHENTICATION // LOCAL SIMULATION</div>
+<div class="terminal" id="term1"></div><div class="progress"><i id="p1"></i></div>
+</section>
+
+<section id="s2" class="screen hidden">
+<div class="logo">SYSTEM DIAGNOSTIC</div>
+<h2>ANALISANDO <span id="user"></span></h2>
+<div class="modules">
+<div class="mod">CPU<br>WAIT</div><div class="mod">NETWORK<br>WAIT</div><div class="mod">SECURITY<br>WAIT</div><div class="mod">CODE<br>WAIT</div><div class="mod">SYSTEM<br>WAIT</div>
+</div>
+<div class="terminal" id="term2"></div><div class="progress"><i id="p2"></i></div>
+</section>
+
+<section id="s3" class="screen hidden">
+<div class="logo">ANOMALY DETECTED</div>
+<div class="terminal" id="alert"></div>
+<div class="centerbox"><button onclick="resolve()">[ INVESTIGAR ANOMALIA ]</button></div>
+</section>
+
+<section id="s4" class="screen hidden">
+<div class="logo">DEVELOPER ANALYTICS</div>
+<div class="grid">
+<div class="box"><div class="label">CONHECIMENTO TÉCNICO</div><div class="val">99.8%</div></div>
+<div class="box"><div class="label">CAOS CONTROLADO</div><div class="val">87.4%</div></div>
+<div class="box"><div class="label">CAFÉ OPERACIONAL</div><div class="val">91%</div></div>
+<div class="box"><div class="label">PROBLEMAS RESOLVIDOS</div><div class="val">∞</div></div>
+</div>
+<div class="terminal" style="height:230px;margin-top:14px" id="report"></div>
+<div class="centerbox"><button onclick="final()">[ GERAR DIAGNÓSTICO FINAL ]</button></div>
+</section>
+
+<section id="s5" class="screen center hidden">
+<div class="logo">BORBA TECH // FINAL REPORT</div><div class="big">99.8%</div>
+<h2>DEVELOPER <span>VERIFIED</span> 🧑‍💻</h2>
+<p><b id="finalname"></b>, a análise encontrou evidências suficientes para concluir que o indivíduo responsável por este sistema provavelmente é, de fato, um cara de T.I.</p>
+<div class="terminal" style="height:220px;text-align:left">
+<p class="line g">[OK] coding_skill.dll ............... FOUND</p>
+<p class="line g">[OK] troubleshooting.exe ............ ACTIVE</p>
+<p class="line g">[OK] google_search_engine ........... EXPERT</p>
+<p class="line g">[OK] "reinicia que resolve" .......... LOADED</p>
+<p class="line red">[ERR] ability_to_believe_julio.dll ... NOT FOUND</p>
+</div>
+<button onclick="reveal()">[ EXPLICAR O ERRO ]</button>
+</section>
+
+<section id="s6" class="screen center hidden">
+<div class="logo">CRITICAL ERROR</div><div class="big" style="color:var(--r)">404</div>
+<h2>FÉ NO DESENVOLVEDOR NÃO ENCONTRADA. 😂</h2>
+<p>O sistema concluiu que o único problema detectado foi você continuar duvidando que eu sou de T.I.</p>
+<p style="color:var(--g)">Diagnóstico recomendado: acreditar no desenvolvedor e conversar com ele. 😌</p>
+<button onclick="location.reload()">[ EXECUTAR NOVAMENTE ]</button>
+<p class="muted">Fim da simulação — nenhum acesso real foi realizado.</p>
+</section>
+
+</main></div></div>
+
+<script>
+const ids=["s0","s1","s2","s3","s4","s5","s6"];
+const $=x=>document.getElementById(x);
+function show(x){ids.forEach(i=>$(i).classList.add("hidden"));$(x).classList.remove("hidden")}
+function add(box,text,cls="line"){let p=document.createElement("p");p.className=cls;p.textContent=text;box.appendChild(p);box.scrollTop=box.scrollHeight}
+function begin(){
+let n=$("name").value.trim()||"USUÁRIO";$("user").textContent=n.toUpperCase();$("finalname").textContent=n;show("s1");
+let b=$("term1"),p=$("p1"),logs=[
+"> boot BORBA_TECH_PROTOCOL","[OK] interface loaded","[OK] local simulation initialized",
+"> preparing developer verification","[OK] subject registered: "+n,"> starting diagnostic..."
+];let i=0;
+let t=setInterval(()=>{add(b,logs[i],i===3?"line c":"line");i++;p.style.width=i/logs.length*100+"%";
+if(i>=logs.length){clearInterval(t);setTimeout(scan,500)}},420)
+}
+function scan(){
+show("s2");let b=$("term2"),p=$("p2"),mods=[...document.querySelectorAll(".mod")],names=["CPU","NETWORK","SECURITY","CODE","SYSTEM"],i=0;
+let t=setInterval(()=>{
+mods[i].classList.add("active");mods[i].innerHTML=names[i]+"<br>SCANNING";add(b,"> scanning "+names[i].toLowerCase()+" module...","line c");
+setTimeout(()=>{mods[i].classList.remove("active");mods[i].classList.add("done");mods[i].innerHTML=names[i]+"<br>✓ OK"},280);
+i++;p.style.width=i/5*100+"%";if(i>=5){clearInterval(t);setTimeout(anomaly,900)}
+},700)
+}
+function anomaly(){show("s3");let b=$("alert"),a=[
+"[WARNING] unexpected anomaly detected","module: human_belief.dll","status: INCONSISTENT",
+"confidence level: 0%","message: user still doubts the developer.","",
+"> recommendation: investigate immediately."
+];a.forEach((x,i)=>setTimeout(()=>add(b,x,i<4?"line red":"line"),i*350))}
+function resolve(){
+show("s4");let b=$("report"),a=[
+"> bypassing imaginary firewall...","[OK] anomaly isolated","[OK] no external connection detected",
+"[OK] no personal data accessed","[OK] developer credentials verified","",
+"> generating highly scientific report..."
+];a.forEach((x,i)=>setTimeout(()=>add(b,x,x.includes("OK")?"line g":"line"),i*300))
+}
+function final(){show("s5")}function reveal(){show("s6")}
+</script>
+</body></html>
