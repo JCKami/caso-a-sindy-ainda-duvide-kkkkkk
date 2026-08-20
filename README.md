@@ -1,0 +1,1 @@
+# caso-a-sindy-ainda-duvide-kkkkkk
